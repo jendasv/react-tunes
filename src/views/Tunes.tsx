@@ -4,7 +4,7 @@ import {useState} from "react";
 import {TunesSearchForm} from "../components/tunes/TunesSearchForm.tsx";
 import {TunesList} from "../components/tunes/TunesList.tsx";
 import {type  Song, type SongFromITunes} from "../types/";
-import axios from 'axios'
+import axios, {type AxiosResponse} from 'axios'
 
 
 export const Tunes: React.FC = () => {
@@ -13,25 +13,21 @@ export const Tunes: React.FC = () => {
     const limit: number = 5;
 
     const [songsSet, setSongs] = useState<Song[]>([])
-    const [isOpen, setIsOpen] = useState(false)
 
-    const handleSearch = (data: string) => {
+    const handleSearch = (data: string): void => {
         setSongs([])
-        setIsOpen(false)
-        let searchUrl = url
+        const searchUrl = url
             .replace('%QUERY%', encodeURI(data))
             .replace('%ENTITY%', entity)
             .replace('%LIMIT%', limit.toString())
-            .replace('/\s/g', '')
         axios
             .get(searchUrl)
-            .then(response => {
-                let iTunesSongs: Song[] = response.data.results
-                    .map((song: SongFromITunes) => {
+            .then((response: AxiosResponse<{ results: SongFromITunes[] }>) => {
+                const iTunesSongs: Song[] = response.data.results
+                    .map((song: SongFromITunes): Song => {
                         return extractData(song)
                     })
                 setSongs(iTunesSongs)
-                setIsOpen(true)
             })
     }
 
@@ -50,7 +46,7 @@ export const Tunes: React.FC = () => {
         <article className="tunes">
             <h1>Tunes</h1>
             <TunesSearchForm onSearch={handleSearch}/>
-            <TunesList songs={songsSet} isOpen={isOpen}/>
+            <TunesList songs={songsSet}/>
         </article>
     )
 }

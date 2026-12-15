@@ -1,8 +1,8 @@
 import './Home.scss'
 import logo from '../assets/logo.svg';
-import {useState} from "react";
+import {type JSX, useState} from "react";
 
-export function Home() {
+export function Home(): JSX.Element {
     const [title] = useState('React, wheel!!')
 
     return (

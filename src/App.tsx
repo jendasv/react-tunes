@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import type {JSX} from 'react'
 import './App.scss'
 import {Route, Routes} from "react-router";
 import {Layout} from "./components/Layout.tsx";
@@ -7,9 +7,7 @@ import {Tunes} from "./views/Tunes.tsx";
 import {About} from "./views/About.tsx";
 
 
-function App() {
-    const [count, setCount] = useState(0)
-
+function App(): JSX.Element {
     return (
         <>
             <Routes>

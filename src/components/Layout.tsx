@@ -1,8 +1,8 @@
+import type {JSX} from 'react'
 import {TheNavigation} from "./TheNavigation.tsx";
-import {Link, Outlet} from "react-router";
-import logo from "../assets/logo.svg";
+import {Outlet} from "react-router";
 
-export function Layout() {
+export function Layout(): JSX.Element {
     return (
         <div className="App App-header">
             <header>
@@ -11,9 +11,6 @@ export function Layout() {
             <main className="content">
                 <Outlet/>
             </main>
-            {/*<footer>*/}
-            {/*    <Link to="/"><img src={logo} className="App-logo" alt="logo"/></Link>*/}
-            {/*</footer>*/}
         </div>
     )
 }

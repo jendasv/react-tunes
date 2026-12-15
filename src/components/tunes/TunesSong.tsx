@@ -1,38 +1,33 @@
 import './TunesSong.scss'
 import type {Song} from "../../types";
-import {useMemo, useEffect} from "react";
+import {type JSX, useMemo, useEffect} from "react";
 
 interface Props {
     song: Song
 }
 
-export function TunesSong(props: Props) {
+const shorten = (str: string, maxLength: number = 80): string => {
+    return str.length > maxLength ? str.substring(0, maxLength) + '...' : str
+}
+
+export function TunesSong(props: Props): JSX.Element {
     const {song} = props
 
-    const songify = useMemo( //caching
-        () => (song: Song): string => {
-            const title = song.artist + ' - ' + song.title
-            return shorten(title)
-        },
+    const songTitle = useMemo( //caching
+        () => shorten(song.artist + ' - ' + song.title),
         [song.artist, song.title]
     )
 
     //side effect
-    useEffect( //spouští při vykreslení / překreslení do stránky
-        ()=> {
-            // console.log('Song changed')
-        },
-        [] //prázdné pole - spustí jen jednou
+    useEffect( //runs on render / re-render to the page
+        ()=> {},
+        [] //empty array - runs only once
     )
-
-    const shorten = (str: string, maxLength: number = 80): string => {
-        return str.length > maxLength ? str.substring(0, maxLength) + '...' : str
-    }
 
     return (
         <article className="song">
             <div className="inside">
-                <h2>{songify(song)}</h2>
+                <h2>{songTitle}</h2>
                 <div className="player">
                     {song.artwork && (<img src={song.artwork} alt="Album art"/>)}
                     <audio controls src={song.audioFile}/>

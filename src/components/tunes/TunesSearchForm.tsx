@@ -1,4 +1,4 @@
-import {ChangeEvent, FormEvent, useRef} from 'react'
+import {type ChangeEvent, type FormEvent, type JSX, useRef} from 'react'
 import "./TunesSearchForm.scss"
 import {debounce} from 'lodash-es'
 
@@ -6,20 +6,18 @@ interface Props {
     onSearch: (data: string) => void
 }
 
-export function TunesSearchForm(props: Props)  {
+export function TunesSearchForm(props: Props): JSX.Element {
     const searchInout = useRef<HTMLInputElement | null>(null)
-    const handleInput = debounce((e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        searchForMusic()
+    const handleInput = debounce((searchString: string): void => {
+        searchForMusic(searchString)
     }, 500)
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
         e.preventDefault()
-        searchForMusic()
+        searchForMusic(searchInout.current?.value)
     }
 
-    const searchForMusic = () => {
-        let searchString = searchInout.current?.value
+    const searchForMusic = (searchString?: string): void => {
         if (searchString) {
             props.onSearch(searchString)
         }
@@ -32,7 +30,7 @@ export function TunesSearchForm(props: Props)  {
                 ref={searchInout}
                 className={'search'}
                 type="text"
-                onChange={handleInput}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => handleInput(e.target.value)}
             />
         </form>
     )

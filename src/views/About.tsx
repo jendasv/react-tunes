@@ -1,6 +1,7 @@
+import type {JSX} from 'react'
 import './About.scss'
 
-export function About() {
+export function About(): JSX.Element {
     return (
         <article className="about">
             <h1>This is an about page</h1>
